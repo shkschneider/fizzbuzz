@@ -2,13 +2,12 @@ package back
 
 import (
 	"context"
-	"net/http"
 
 	"fizzbuzz/core"
 )
 
 type Handler interface {
-	Process(context.Context, core.Request) core.Response
+	Process(context.Context, core.Request) (core.Response, error)
 }
 
 type handler struct {}
@@ -17,30 +16,18 @@ func NewHandler() Handler {
 	return handler {}
 }
 
-func (h handler) Process(ctx context.Context, req core.Request) core.Response {
+func (h handler) Process(ctx context.Context, req core.Request) (core.Response, error) {
 	if req.Limit <= 1 {
-		return core.Response {
-			Code: http.StatusBadRequest,
-			Message: "limit must be greater strictly positive",
-		}
+		return "", core.ErrLimit
 	}
 	if req.Int2 == req.Int1 {
-		return core.Response {
-			Code: http.StatusBadRequest,
-			Message: "int2 must differ from int1",
-		}
+		return "", core.ErrInt2
 	}
 	if len(req.Str1) <= 0 {
-		return core.Response {
-			Code: http.StatusBadRequest,
-			Message: "str1 must not be empty",
-		}
+		return "", core.ErrStr1
 	}
 	if len(req.Str2) <= 0 {
-		return core.Response {
-			Code: http.StatusBadRequest,
-			Message: "str2 must not be empty",
-		}
+		return "", core.ErrStr2
 	}
 	ch := make(chan string, 1)
 	go func() {
@@ -48,14 +35,8 @@ func (h handler) Process(ctx context.Context, req core.Request) core.Response {
 	}()
 	select {
 		case r := <-ch:
-			return core.Response {
-				Code: http.StatusOK,
-				Message: r,
-			}
+			return core.Response(r), nil
 		case <-ctx.Done():
-			return core.Response {
-				Code: http.StatusGatewayTimeout,
-				Message: "TimeOut",
-			}
+			return "", core.ErrTimeout
 	}
 }

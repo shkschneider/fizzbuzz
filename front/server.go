@@ -2,6 +2,7 @@ package front
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"os"
@@ -35,8 +36,15 @@ func NewServer(h back.Handler) Server {
 		if err := c.Bind(&req); err != nil {
 			return err
 		}
-		res := h.Process(c.Request().Context(), req)
-		return c.String(res.Code, res.Message)
+		if res, err := h.Process(c.Request().Context(), req) ; err != nil {
+			if errors.Is(err, core.ErrTimeout) {
+				return c.String(http.StatusGatewayTimeout, err.Error())
+			} else {
+				return c.String(http.StatusBadRequest, err.Error())
+			}
+		} else {
+			return c.String(http.StatusOK, res)
+		}
 	})
 	return server {
 		e: e,
