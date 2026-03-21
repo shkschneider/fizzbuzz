@@ -1,4 +1,4 @@
-package main
+package backend
 
 import (
 	"fmt"
@@ -7,7 +7,7 @@ import (
 
 // this is just an algorithmic implementation
 // assumes inputs are valid
-func fizzbuzz(int1 uint, int2 uint, str1 string, str2 string) string {
+func Fizzbuzz(int1 uint, int2 uint, str1 string, str2 string) string {
 	var buf strings.Builder
 	for i := int1 ; i <= int2 ; i++ {
 		if i > int1 {

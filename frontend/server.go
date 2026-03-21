@@ -1,9 +1,12 @@
-package main
+package frontend
 
 import (
 	"net/http"
+
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
+
+	"fizzbuzz/backend"
 )
 
 // TODO struct to wrap
@@ -15,7 +18,7 @@ func NewServer() *echo.Echo {
 		return ctx.String(http.StatusOK, "pong")
 	})
 	e.GET("/", func (ctx *echo.Context) error {
-		s := fizzbuzz(1, 100, "fizz", "buzz")
+		s := backend.Fizzbuzz(1, 100, "fizz", "buzz")
 		return ctx.String(http.StatusOK, s)
 	})
 	return e
