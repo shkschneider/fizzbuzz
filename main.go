@@ -9,8 +9,8 @@ import (
 )
 
 func main() {
-	fizzbuzz := backend.NewFizzbuzz()
-	server := frontend.NewServer(fizzbuzz)
+	handler := backend.NewHandler()
+	server := frontend.NewServer(handler)
 	if err := server.Start(); err != nil {
 		fmt.Println("Critical: could not start the server", err)
 		os.Exit(1)
