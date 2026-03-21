@@ -14,9 +14,11 @@ func newServer() *echo.Echo {
 	e := echo.New()
 	e.Logger = core.Logger
 	e.Use(middleware.RequestLogger())
-	e.GET("/ping", func (c *echo.Context) error {
-		return c.String(http.StatusOK, "pong")
-	})
+	if core.Debug {
+		e.GET("/ping", func (c *echo.Context) error {
+			return c.String(http.StatusOK, "pong")
+		})
+	}
 	e.HTTPErrorHandler = httpErrorHandler
 	return e
 }
