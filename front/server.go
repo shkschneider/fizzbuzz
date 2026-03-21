@@ -29,7 +29,7 @@ func NewServer(h back.Handler) Server {
 		if err := c.Bind(&req); err != nil {
 			return err
 		}
-		res := h.Process(req)
+		res := h.Process(c.Request().Context(), req)
 		return c.String(res.Code, res.Message)
 	})
 	return server {
