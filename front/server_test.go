@@ -1,4 +1,4 @@
-package frontend
+package front
 
 import (
 	"net/http"
@@ -6,11 +6,11 @@ import (
 
 	"github.com/steinfletcher/apitest"
 
-	"fizzbuzz/backend"
+	"fizzbuzz/back"
 )
 
 func Test_Ping(t *testing.T) {
-	handler := NewServer(backend.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/ping").
@@ -20,7 +20,7 @@ func Test_Ping(t *testing.T) {
 }
 
 func Test_Fizz(t *testing.T) {
-	handler := NewServer(backend.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/1/3/fizz/buzz").
@@ -31,7 +31,7 @@ func Test_Fizz(t *testing.T) {
 
 
 func Test_Buzz(t *testing.T) {
-	handler := NewServer(backend.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/1/5/fizz/buzz").
@@ -42,7 +42,7 @@ func Test_Buzz(t *testing.T) {
 
 
 func Test_FizzBuzz(t *testing.T) {
-	handler := NewServer(backend.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/1/15/fizz/buzz").

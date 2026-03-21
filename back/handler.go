@@ -1,4 +1,4 @@
-package backend
+package back
 
 import (
 	"net/http"

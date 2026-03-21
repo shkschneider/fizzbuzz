@@ -1,4 +1,4 @@
-package backend
+package back
 
 import (
 	"net/http"
@@ -17,7 +17,7 @@ func TestOK(t *testing.T) {
 		Str1: "fizz",
 		Str2: "buzz",
 	})
-	assert.Equal(t, r.Code, http.StatusOK)
+	assert.Equal(t, http.StatusOK, r.Code)
 }
 
 func TestInt1BiggerThanInt2(t *testing.T) {
@@ -28,7 +28,7 @@ func TestInt1BiggerThanInt2(t *testing.T) {
 		Str1: "fizz",
 		Str2: "buzz",
 	})
-	assert.NotEqual(t, r.Code, http.StatusOK)
+	assert.NotEqual(t, http.StatusOK, r.Code)
 }
 
 func TestStr1Empty(t *testing.T) {
@@ -39,7 +39,7 @@ func TestStr1Empty(t *testing.T) {
 		Str1: "",
 		Str2: "buzz",
 	})
-	assert.NotEqual(t, r.Code, http.StatusOK)
+	assert.NotEqual(t, http.StatusOK, r.Code)
 }
 
 func TestStr2Empty(t *testing.T) {
@@ -50,5 +50,5 @@ func TestStr2Empty(t *testing.T) {
 		Str1: "fizz",
 		Str2: "",
 	})
-	assert.NotEqual(t, r.Code, http.StatusOK)
+	assert.NotEqual(t, http.StatusOK, r.Code)
 }

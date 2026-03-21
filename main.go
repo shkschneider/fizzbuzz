@@ -1,19 +1,21 @@
 package main
 
 import (
-	"fmt"
 	"os"
 
-	"fizzbuzz/frontend"
-	"fizzbuzz/backend"
+	"fizzbuzz/core"
+	"fizzbuzz/front"
+	"fizzbuzz/back"
 )
 
 func main() {
-	handler := backend.NewHandler()
-	server := frontend.NewServer(handler)
+	handler := back.NewHandler()
+	server := front.NewServer(handler)
+
+	core.Logger.Info("Starting...")
 	if err := server.Start(); err != nil {
-		fmt.Println("Critical: could not start the server", err)
+		core.Logger.Error(err.Error())
 		os.Exit(1)
 	}
-	os.Exit(0)
+	core.Logger.Info("Stopped")
 }

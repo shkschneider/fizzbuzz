@@ -1,4 +1,4 @@
-package frontend
+package front
 
 import (
 	"fmt"
@@ -6,20 +6,23 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
+
+	"fizzbuzz/core"
 )
 
 func newServer() *echo.Echo {
 	e := echo.New()
+	e.Logger = core.Logger
 	e.Use(middleware.RequestLogger())
-	e.GET("/ping", func (ctx *echo.Context) error {
-		return ctx.String(http.StatusOK, "pong")
+	e.GET("/ping", func (c *echo.Context) error {
+		return c.String(http.StatusOK, "pong")
 	})
 	e.HTTPErrorHandler = httpErrorHandler
 	return e
 }
 
-func httpErrorHandler(ctx *echo.Context, err error) {
-	if r, e := echo.UnwrapResponse(ctx.Response()); e == nil {
+func httpErrorHandler(c *echo.Context, err error) {
+	if r, e := echo.UnwrapResponse(c.Response()); e == nil {
 		if r.Committed {
 			return // already sent to the client
 		}
@@ -32,5 +35,5 @@ func httpErrorHandler(ctx *echo.Context, err error) {
 	} else {
 		message = fmt.Sprintf("%v\n", err.Error())
 	}
-	ctx.String(code, message)
+	c.String(code, message)
 }
