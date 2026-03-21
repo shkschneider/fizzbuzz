@@ -23,6 +23,5 @@ func fizzbuzz(int1 uint, int2 uint, str1 string, str2 string) string {
 			buf.WriteString(fmt.Sprintf("%v", i))
 		}
 	}
-	buf.WriteString("\n")
 	return buf.String()
 }
