@@ -5,24 +5,17 @@ import (
 	"strings"
 )
 
-type FizzBuzz struct {
-	Divisor uint
-	String  string
-}
-
-func fizzbuzz(limit uint, replacements []FizzBuzz) string {
+func fizzbuzz(int1 uint, int2 uint, limit uint, str1 string, str2 string) string {
 	var s = make([]string, 0, limit)
-	for i := uint(1); i <= limit; i++ {
-		var buf strings.Builder
-		for _, r := range replacements {
-			if i % r.Divisor == 0 {
-				buf.WriteString(r.String)
-			}
-		}
-		if buf.Len() == 0 {
-			s = append(s, fmt.Sprintf("%v", i))
+	for i := uint(1) ; i <= limit ; i++ {
+		if i % int1 == 0 && i % int2 == 0 {
+			s = append(s, str1 + str2)
+		} else if i % int2 == 0 {
+			s = append(s, str2)
+		} else if i % int1 == 0 {
+			s = append(s, str1)
 		} else {
-			s = append(s, buf.String())
+			s = append(s, fmt.Sprintf("%v", i))
 		}
 	}
 	return strings.Join(s, ",")
