@@ -1,8 +1,11 @@
 package front
 
 import (
+	"context"
 	"fmt"
 	"os"
+	"os/signal"
+	"syscall"
 
 	"github.com/labstack/echo/v5"
 
@@ -36,6 +39,15 @@ func NewServer(h back.Handler) Server {
 }
 
 func (s server) Start() error {
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+
 	addr := fmt.Sprintf("%s:%s", os.Getenv("HOST"), os.Getenv("PORT"))
-	return s.e.Start(addr)
+	core.Logger.Info("Starting")
+	if err := s.e.Start(addr); err != nil {
+		return err
+	}
+	<-ctx.Done()
+	core.Logger.Info("Stopping")
+	return nil
 }
