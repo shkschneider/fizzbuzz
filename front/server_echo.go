@@ -3,6 +3,7 @@ package front
 import (
 	"fmt"
 	"net/http"
+	"time"
 
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
@@ -13,11 +14,18 @@ import (
 func newServer() *echo.Echo {
 	e := echo.New()
 	e.Logger = core.Logger
+	// e.Use(middleware.RequestID())
 	e.Use(middleware.RequestLogger())
 	if core.Debug {
+		e.Use(middleware.Recover())
 		e.GET("/ping", func (c *echo.Context) error {
 			return c.String(http.StatusOK, "pong")
 		})
+	} else {
+		e.Use(middleware.CORS("http://localhost"))
+		e.Use(middleware.BodyLimit(1*1024*1014)) // 1MB
+		e.Use(middleware.RateLimiter(middleware.NewRateLimiterMemoryStore(10.0))) // /s
+		e.Use(middleware.ContextTimeout(1 * time.Second))
 	}
 	e.HTTPErrorHandler = httpErrorHandler
 	return e
