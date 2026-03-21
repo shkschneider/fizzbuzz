@@ -31,7 +31,10 @@ func (h handler) Process(ctx context.Context, req core.Request) (core.Response, 
 	}
 	ch := make(chan string, 1)
 	go func() {
-		ch <- fizzbuzz(req.Int1, req.Int2, req.Limit, req.Str1, req.Str2)
+		ch <- fizzbuzz(req.Limit, []FizzBuzz {
+			FizzBuzz { req.Int1, req.Str1 },
+			FizzBuzz { req.Int2, req.Str2 },
+		})
 	}()
 	select {
 		case r := <-ch:
