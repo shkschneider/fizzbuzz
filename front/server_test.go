@@ -6,10 +6,12 @@ import (
 
 	"github.com/steinfletcher/apitest"
 
+	"fizzbuzz/core"
 	"fizzbuzz/back"
 )
 
-func Test_Ping(t *testing.T) {
+func Test_DebugPing(t *testing.T) {
+	core.Debug = true
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
@@ -19,11 +21,22 @@ func Test_Ping(t *testing.T) {
 		End()
 }
 
+func Test_ReleasePing(t *testing.T) {
+	core.Debug = false
+	handler := NewServer(back.NewHandler()).(server).e
+	apitest.New().
+		Handler(handler).
+		Get("/ping").
+		Expect(t).
+		Status(http.StatusInternalServerError).
+		End()
+}
+
 func Test_Fizz(t *testing.T) {
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
-		Get("/1/3/fizz/buzz").
+		Get("/3/5/100/fizz/buzz").
 		Expect(t).
 		Status(http.StatusOK).
 		End()
@@ -34,7 +47,7 @@ func Test_Buzz(t *testing.T) {
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
-		Get("/1/5/fizz/buzz").
+		Get("/3/5/100/fizz/buzz").
 		Expect(t).
 		Status(http.StatusOK).
 		End()
@@ -45,7 +58,7 @@ func Test_FizzBuzz(t *testing.T) {
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
-		Get("/1/15/fizz/buzz").
+		Get("/3/5/100/fizz/buzz").
 		Expect(t).
 		Status(http.StatusOK).
 		End()

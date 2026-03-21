@@ -3,6 +3,7 @@ package front
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
@@ -24,7 +25,12 @@ type server struct {
 
 func NewServer(h back.Handler) Server {
 	e := newServer()
-	e.GET("/:int1/:int2/:str1/:str2", func (c *echo.Context) error {
+	if core.Debug {
+		e.GET("/ping", func (c *echo.Context) error {
+			return c.String(http.StatusOK, "pong")
+		})
+	}
+	e.GET("/:int1/:int2/:limit/:str1/:str2", func (c *echo.Context) error {
 		req := core.Request {}
 		if err := c.Bind(&req); err != nil {
 			return err

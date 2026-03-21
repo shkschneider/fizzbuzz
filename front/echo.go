@@ -18,9 +18,6 @@ func newServer() *echo.Echo {
 	e.Use(middleware.RequestLogger())
 	if core.Debug {
 		e.Use(middleware.Recover())
-		e.GET("/ping", func (c *echo.Context) error {
-			return c.String(http.StatusOK, "pong")
-		})
 	} else {
 		e.Use(middleware.CORS("http://localhost"))
 		e.Use(middleware.BodyLimit(1*1024*1014)) // 1MB

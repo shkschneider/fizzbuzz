@@ -18,10 +18,16 @@ func NewHandler() Handler {
 }
 
 func (h handler) Process(ctx context.Context, req core.Request) core.Response {
-	if req.Int1 >= req.Int2 {
+	if req.Limit <= 1 {
 		return core.Response {
 			Code: http.StatusBadRequest,
-			Message: "int1 must be less than int2",
+			Message: "limit must be greater strictly positive",
+		}
+	}
+	if req.Int2 == req.Int1 {
+		return core.Response {
+			Code: http.StatusBadRequest,
+			Message: "int2 must differ from int1",
 		}
 	}
 	if len(req.Str1) <= 0 {
@@ -38,7 +44,7 @@ func (h handler) Process(ctx context.Context, req core.Request) core.Response {
 	}
 	ch := make(chan string, 1)
 	go func() {
-		ch <- fizzbuzz(req.Int1, req.Int2, req.Str1, req.Str2)
+		ch <- fizzbuzz(req.Int1, req.Int2, req.Limit, req.Str1, req.Str2)
 	}()
 	select {
 		case r := <-ch:
