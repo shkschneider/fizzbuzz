@@ -5,12 +5,14 @@ import (
 	"os"
 
 	"fizzbuzz/frontend"
+	"fizzbuzz/backend"
 )
 
 func main() {
-	e := frontend.NewServer()
-	if err := frontend.ServerStart(e); err != nil {
-		fmt.Println("Critical: could not start the server :8080", "error", err)
+	fizzbuzz := backend.NewFizzbuzz()
+	server := frontend.NewServer(fizzbuzz)
+	if err := server.Start(); err != nil {
+		fmt.Println("Critical: could not start the server", err)
 		os.Exit(1)
 	}
 	os.Exit(0)
