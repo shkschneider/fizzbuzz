@@ -36,13 +36,22 @@ func NewServer(h back.Handler, s stats.Store) Server {
 	e.GET("/:int1/:int2/:limit/:str1/:str2", func(c *echo.Context) error {
 		req := core.Request{}
 		if err := c.Bind(&req); err != nil {
-			return err
+			return c.JSON(http.StatusBadRequest, core.ResponseError{
+				Code: http.StatusBadRequest,
+				Message: err.Error(),
+			})
 		}
 		if err := h.Validate(req); err != nil {
 			if errors.Is(err, core.ErrTimeout) {
-				return c.String(http.StatusGatewayTimeout, err.Error())
+				return c.JSON(http.StatusGatewayTimeout, core.ResponseError{
+					Code: http.StatusGatewayTimeout,
+					Message: err.Error(),
+				})
 			} else {
-				return c.String(http.StatusBadRequest, err.Error())
+				return c.JSON(http.StatusBadRequest, core.ResponseError{
+					Code: http.StatusBadRequest,
+					Message: err.Error(),
+				})
 			}
 		}
 		c.Response().WriteHeader(http.StatusOK)
@@ -54,16 +63,22 @@ func NewServer(h back.Handler, s stats.Store) Server {
 			}
 			c.Response().Write([]byte(val))
 			if err := http.NewResponseController(c.Response()).Flush(); err != nil {
-				return err
+				return c.JSON(http.StatusInternalServerError, core.ResponseError{
+					Code: http.StatusInternalServerError,
+					Message: err.Error(),
+				})
 			}
 		}
 		return nil
 	})
 	m := newStatsMiddleware(s)
 	e.Use(m.middleware())
-	e.GET("/stats", func(ctx *echo.Context) error {
+	e.GET("/stats", func(c *echo.Context) error {
 		n, uri := s.Get()
-		return ctx.String(http.StatusOK, fmt.Sprintf("%d %s", n, uri))
+		return c.JSON(http.StatusOK, &core.ResponseStats {
+			Count: n,
+			Uri: uri,
+		})
 	})
 	return server{
 		e: e,

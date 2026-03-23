@@ -18,7 +18,7 @@ func Test_Stats_None(t *testing.T) {
 		Get("/stats").
 		Expect(t).
 		Status(http.StatusOK).
-		Body("0 ").
+		Body(`{"count":0,"uri":""}`).
 		End()
 }
 
@@ -51,6 +51,6 @@ func Test_Stats_Some(t *testing.T) {
 		Get("/stats").
 		Expect(t).
 		Status(http.StatusOK).
-		Body("15 /3/5/15/fizz/buzz").
+		Body(`{"count":15,"uri":"/3/5/15/fizz/buzz"}`).
 		End()
 }

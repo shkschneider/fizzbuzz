@@ -6,7 +6,7 @@ import (
 
 type Handler interface {
 	Validate(core.Request) error
-	Process(core.Request) <-chan core.Response
+	Process(core.Request) <-chan string
 }
 
 type handler struct{}
