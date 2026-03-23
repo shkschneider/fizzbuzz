@@ -9,10 +9,10 @@ type Handler interface {
 	Process(core.Request) <-chan core.Response
 }
 
-type handler struct {}
+type handler struct{}
 
 func NewHandler() Handler {
-	return handler {}
+	return handler{}
 }
 
 func (h handler) Validate(req core.Request) error {

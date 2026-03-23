@@ -6,13 +6,14 @@ import (
 
 	"github.com/steinfletcher/apitest"
 
-	"fizzbuzz/core"
 	"fizzbuzz/back"
+	"fizzbuzz/core"
+	"fizzbuzz/stats"
 )
 
 func Test_DebugPing(t *testing.T) {
 	core.Debug = true // for ping
-	handler := NewServer(back.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler(), stats.NewMemory()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/ping").
@@ -24,7 +25,7 @@ func Test_DebugPing(t *testing.T) {
 
 func Test_RateLimit(t *testing.T) {
 	core.Debug = false // for rate limit
-	handler := NewServer(back.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler(), stats.NewMemory()).(server).e
 	for _ = range int(core.RateLimit()) {
 		apitest.New().
 			Handler(handler).
@@ -43,7 +44,7 @@ func Test_RateLimit(t *testing.T) {
 
 func Test_ReleasePing(t *testing.T) {
 	core.Debug = false // ping not available
-	handler := NewServer(back.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler(), stats.NewMemory()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/ping").
@@ -53,7 +54,7 @@ func Test_ReleasePing(t *testing.T) {
 }
 
 func Test_Fizz(t *testing.T) {
-	handler := NewServer(back.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler(), stats.NewMemory()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/3/5/3/fizz/buzz").
@@ -63,9 +64,8 @@ func Test_Fizz(t *testing.T) {
 		End()
 }
 
-
 func Test_Buzz(t *testing.T) {
-	handler := NewServer(back.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler(), stats.NewMemory()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/3/5/5/fizz/buzz").
@@ -75,9 +75,8 @@ func Test_Buzz(t *testing.T) {
 		End()
 }
 
-
 func Test_FizzBuzz(t *testing.T) {
-	handler := NewServer(back.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler(), stats.NewMemory()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/3/5/15/fizz/buzz").

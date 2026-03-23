@@ -23,7 +23,7 @@ func Test_FizzBuzz_Fizz(t *testing.T) {
 
 func Test_FizzBuzz_Buzz(t *testing.T) {
 	s := collect(3, 5, 5, "fizz", "buzz")
-	assert.Equal(t,"1,2,fizz,4,buzz", s)
+	assert.Equal(t, "1,2,fizz,4,buzz", s)
 }
 
 func Test_FizzBuzz_FizzBuzz(t *testing.T) {

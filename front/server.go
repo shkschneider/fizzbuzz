@@ -11,8 +11,9 @@ import (
 
 	"github.com/labstack/echo/v5"
 
-	"fizzbuzz/core"
 	"fizzbuzz/back"
+	"fizzbuzz/core"
+	"fizzbuzz/stats"
 )
 
 type Server interface {
@@ -22,22 +23,22 @@ type Server interface {
 type server struct {
 	e *echo.Echo
 	h back.Handler
-	s stats
+	s stats.Store
 }
 
-func NewServer(h back.Handler) Server {
+func NewServer(h back.Handler, s stats.Store) Server {
 	e := newServer()
 	if core.Debug {
-		e.GET("/ping", func (c *echo.Context) error {
+		e.GET("/ping", func(c *echo.Context) error {
 			return c.String(http.StatusOK, "pong")
 		})
 	}
-	e.GET("/:int1/:int2/:limit/:str1/:str2", func (c *echo.Context) error {
-		req := core.Request {}
+	e.GET("/:int1/:int2/:limit/:str1/:str2", func(c *echo.Context) error {
+		req := core.Request{}
 		if err := c.Bind(&req); err != nil {
 			return err
 		}
-		if err := h.Validate(req) ; err != nil {
+		if err := h.Validate(req); err != nil {
 			if errors.Is(err, core.ErrTimeout) {
 				return c.String(http.StatusGatewayTimeout, err.Error())
 			} else {
@@ -52,18 +53,19 @@ func NewServer(h back.Handler) Server {
 			default:
 			}
 			c.Response().Write([]byte(val))
-			if err := http.NewResponseController(c.Response()).Flush() ; err != nil {
+			if err := http.NewResponseController(c.Response()).Flush(); err != nil {
 				return err
 			}
 		}
 		return nil
 	})
-	s := newStats()
-	e.Use(s.middleware())
-	e.GET("/stats", func (ctx *echo.Context) error {
-		return ctx.String(http.StatusOK, s.get())
+	m := newStatsMiddleware(s)
+	e.Use(m.middleware())
+	e.GET("/stats", func(ctx *echo.Context) error {
+		n, uri := s.Get()
+		return ctx.String(http.StatusOK, fmt.Sprintf("%d %s", n, uri))
 	})
-	return server {
+	return server{
 		e: e,
 		h: h,
 		s: s,

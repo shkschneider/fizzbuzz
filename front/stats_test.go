@@ -6,23 +6,25 @@ import (
 
 	"github.com/steinfletcher/apitest"
 
-	"fizzbuzz/core"
 	"fizzbuzz/back"
+	"fizzbuzz/core"
+	"fizzbuzz/stats"
 )
 
 func Test_Stats_None(t *testing.T) {
-	handler := NewServer(back.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler(), stats.NewMemory()).(server).e
 	apitest.New().
 		Handler(handler).
 		Get("/stats").
 		Expect(t).
 		Status(http.StatusOK).
+		Body("0 ").
 		End()
 }
 
 func Test_Stats_Some(t *testing.T) {
 	core.Debug = true // for rate limit
-	handler := NewServer(back.NewHandler()).(server).e
+	handler := NewServer(back.NewHandler(), stats.NewMemory()).(server).e
 	for _ = range 5 {
 		apitest.New().
 			Handler(handler).
@@ -49,6 +51,6 @@ func Test_Stats_Some(t *testing.T) {
 		Get("/stats").
 		Expect(t).
 		Status(http.StatusOK).
-		Body("/3/5/15/fizz/buzz").
+		Body("15 /3/5/15/fizz/buzz").
 		End()
 }
