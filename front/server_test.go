@@ -18,6 +18,7 @@ func Test_DebugPing(t *testing.T) {
 		Get("/ping").
 		Expect(t).
 		Status(http.StatusOK).
+		Body("pong").
 		End()
 }
 
@@ -55,9 +56,10 @@ func Test_Fizz(t *testing.T) {
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
-		Get("/3/5/100/fizz/buzz").
+		Get("/3/5/3/fizz/buzz").
 		Expect(t).
 		Status(http.StatusOK).
+		Body("1,2,fizz").
 		End()
 }
 
@@ -66,9 +68,10 @@ func Test_Buzz(t *testing.T) {
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
-		Get("/3/5/100/fizz/buzz").
+		Get("/3/5/5/fizz/buzz").
 		Expect(t).
 		Status(http.StatusOK).
+		Body("1,2,fizz,4,buzz").
 		End()
 }
 
@@ -77,8 +80,9 @@ func Test_FizzBuzz(t *testing.T) {
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
-		Get("/3/5/100/fizz/buzz").
+		Get("/3/5/15/fizz/buzz").
 		Expect(t).
 		Status(http.StatusOK).
+		Body("1,2,fizz,4,buzz,fizz,7,8,fizz,buzz,11,fizz,13,14,fizzbuzz").
 		End()
 }

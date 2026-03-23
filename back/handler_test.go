@@ -8,7 +8,7 @@ import (
 	"fizzbuzz/core"
 )
 
-func TestOK(t *testing.T) {
+func Test_Validate_OK(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request {
 		Int1: 3,
@@ -20,7 +20,7 @@ func TestOK(t *testing.T) {
 	assert.Nil(t, err)
 }
 
-func TestLimitZero(t *testing.T) {
+func Test_Validate_LimitZero(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request {
 		Int1: 3,
@@ -30,10 +30,10 @@ func TestLimitZero(t *testing.T) {
 		Str2: "buzz",
 	})
 	assert.NotNil(t, err)
-	assert.Equal(t, core.ErrLimitLow, err)
+	assert.Equal(t, core.ErrLimit, err)
 }
 
-func TestLimitOne(t *testing.T) {
+func Test_Validate_LimitOne(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request {
 		Int1: 3,
@@ -43,23 +43,10 @@ func TestLimitOne(t *testing.T) {
 		Str2: "buzz",
 	})
 	assert.NotNil(t, err)
-	assert.Equal(t, core.ErrLimitLow, err)
+	assert.Equal(t, core.ErrLimit, err)
 }
 
-func TestLimitHuge(t *testing.T) {
-	h := NewHandler()
-	err := h.Validate(core.Request {
-		Int1: 3,
-		Int2: 5,
-		Limit: core.LimitMax * 2,
-		Str1: "fizz",
-		Str2: "buzz",
-	})
-	assert.NotNil(t, err)
-	assert.Equal(t, core.ErrLimitHigh, err)
-}
-
-func TestStr1Empty(t *testing.T) {
+func Test_Validate_Str1Empty(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request {
 		Int1: 1,
@@ -72,7 +59,7 @@ func TestStr1Empty(t *testing.T) {
 	assert.Equal(t, core.ErrStr1, err)
 }
 
-func TestStr2Empty(t *testing.T) {
+func Test_Validate_Str2Empty(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request {
 		Int1: 1,

@@ -6,7 +6,6 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
-// sync.Map
 type stats struct {
 	mut    sync.Mutex
 	counts map[string]int
@@ -29,8 +28,6 @@ func (s stats) middleware() echo.MiddlewareFunc {
 }
 
 func (s stats) put(uri string) {
-	// val, _ := this.counts.LoadOrStore(uri, 0)
-	// this.counts.Store(uri, val.(int)+1)
 	s.mut.Lock()
 	defer s.mut.Unlock()
 	s.counts[uri]++

@@ -6,7 +6,7 @@ import (
 
 type Handler interface {
 	Validate(core.Request) error
-	Process(core.Request) core.Response
+	Process(core.Request) <-chan core.Response
 }
 
 type handler struct {}
@@ -17,12 +17,7 @@ func NewHandler() Handler {
 
 func (h handler) Validate(req core.Request) error {
 	if req.Limit <= 1 {
-		return core.ErrLimitLow
-	}
-	if req.Limit >= core.LimitMax {
-		// TODO i would like to stream the response
-		// to not be memory limited while computing it all in one go
-		return core.ErrLimitHigh
+		return core.ErrLimit
 	}
 	if req.Int2 == req.Int1 {
 		return core.ErrInt2
@@ -36,6 +31,6 @@ func (h handler) Validate(req core.Request) error {
 	return nil
 }
 
-func (h handler) Process(req core.Request) core.Response {
-	return core.Response(fizzbuzz(req.Int1, req.Int2, req.Limit, req.Str1, req.Str2))
+func (h handler) Process(req core.Request) <-chan string {
+	return fizzbuzz(req.Int1, req.Int2, req.Limit, req.Str1, req.Str2)
 }

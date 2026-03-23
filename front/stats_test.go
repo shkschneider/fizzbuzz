@@ -10,7 +10,7 @@ import (
 	"fizzbuzz/back"
 )
 
-func Test_StatsNone(t *testing.T) {
+func Test_Stats_None(t *testing.T) {
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
@@ -20,7 +20,7 @@ func Test_StatsNone(t *testing.T) {
 		End()
 }
 
-func Test_StatsSome(t *testing.T) {
+func Test_Stats_Some(t *testing.T) {
 	core.Debug = true // for rate limit
 	handler := NewServer(back.NewHandler()).(server).e
 	for _ = range 5 {

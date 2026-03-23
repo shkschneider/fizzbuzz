@@ -44,7 +44,19 @@ func NewServer(h back.Handler) Server {
 				return c.String(http.StatusBadRequest, err.Error())
 			}
 		}
-		return c.String(http.StatusOK, h.Process(req))
+		c.Response().WriteHeader(http.StatusOK)
+		for val := range h.Process(req) {
+			select {
+			case <-c.Request().Context().Done():
+				return nil
+			default:
+			}
+			c.Response().Write([]byte(val))
+			if err := http.NewResponseController(c.Response()).Flush() ; err != nil {
+				return err
+			}
+		}
+		return nil
 	})
 	s := newStats()
 	e.Use(s.middleware())
