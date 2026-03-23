@@ -5,9 +5,10 @@ import (
 )
 
 var (
-	ErrInt2    = errors.New("int2 must differ from int1")
-	ErrLimit   = errors.New("limit is too low")
-	ErrStr1    = errors.New("str1 is empty")
-	ErrStr2    = errors.New("str2 is empty")
+	ErrInt1    = errors.New("int2 must be strictly positive")
+	ErrInt2    = errors.New("int2 must be greater than int1")
+	ErrLimit   = errors.New("limit must be positive")
+	ErrStr1    = errors.New("str1 must not be empty")
+	ErrStr2    = errors.New("str2 must not be empty")
 	ErrTimeout = errors.New("timeout")
 )

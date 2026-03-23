@@ -28,15 +28,48 @@
 - [testify/assert](https://pkg.go.dev/github.com/stretchr/testify/assert) + [apitest](https://pkg.go.dev/github.com/steinfletcher/apitest)
 - [modernc/sqlite](https://pkg.go.dev/modernc.org/sqlite) pure Go
 
+## Test & Run
+
+```
+go test ./...
+
+HOST= PORT=8080 go run .
+```
+
 ## Architecture
 
 > main
->      > frontend
->                 > backend
->                 > store
+>      > front
+>              > back
+>              > stats
 
-I always try to hide implementations.
+- main: wires things
+- core: utilities
+- front:
+    - app
+    - echo: web server
+    - APIs:
+        - ping: debug only
+        - fizzbuzz
+        - stats
+- back:
+    - handler: validates and streams into channel
+    - fizzbuzz: processes fizz-or-buzz at index
+- stats: sqlite by default, fallsback to memory
+    - memory
+    - sqlite
 
-## ...
+### Plus
 
-...
+- separation of concerns
+- hidden implementations
+
+### Meh
+
+- conventions and naming things
+- testing
+
+### Minus
+
+- i struggled on deciding how to modularize
+- core.Debug / core.Logger / core.Test()

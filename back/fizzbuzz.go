@@ -11,9 +11,6 @@ func fizzbuzz(int1 uint, int2 uint, limit uint, str1 string, str2 string) <-chan
 		defer close(ch)
 		for i := uint(1); i <= limit; i++ {
 			var buf bytes.Buffer
-			if i > 1 {
-				fmt.Fprintf(&buf, ",")
-			}
 			if i%int1 == 0 && i%int2 == 0 {
 				fmt.Fprintf(&buf, "%s%s", str1, str2)
 			} else if i%int2 == 0 {

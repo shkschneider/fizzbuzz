@@ -8,7 +8,7 @@ import (
 	"fizzbuzz/core"
 )
 
-func Test_Validate_OK(t *testing.T) {
+func Test_Back_Handler_Validate_OK(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request{
 		Int1:  3,
@@ -20,7 +20,7 @@ func Test_Validate_OK(t *testing.T) {
 	assert.Nil(t, err)
 }
 
-func Test_Validate_LimitZero(t *testing.T) {
+func Test_Back_Handler_Validate_Empty(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request{
 		Int1:  3,
@@ -29,24 +29,36 @@ func Test_Validate_LimitZero(t *testing.T) {
 		Str1:  "fizz",
 		Str2:  "buzz",
 	})
-	assert.NotNil(t, err)
-	assert.Equal(t, core.ErrLimit, err)
+	assert.Nil(t, err)
 }
 
-func Test_Validate_LimitOne(t *testing.T) {
+func Test_Back_Handler_Validate_Int1(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request{
-		Int1:  3,
+		Int1:  0,
 		Int2:  5,
-		Limit: 1,
+		Limit: 15,
 		Str1:  "fizz",
 		Str2:  "buzz",
 	})
 	assert.NotNil(t, err)
-	assert.Equal(t, core.ErrLimit, err)
+	assert.Equal(t, core.ErrInt1, err)
 }
 
-func Test_Validate_Str1Empty(t *testing.T) {
+func Test_Back_Handler_Validate_Int2(t *testing.T) {
+	h := NewHandler()
+	err := h.Validate(core.Request{
+		Int1:  3,
+		Int2:  0,
+		Limit: 15,
+		Str1:  "fizz",
+		Str2:  "buzz",
+	})
+	assert.NotNil(t, err)
+	assert.Equal(t, core.ErrInt2, err)
+}
+
+func Test_Back_Handler_Validate_Str1Empty(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request{
 		Int1:  1,
@@ -59,7 +71,7 @@ func Test_Validate_Str1Empty(t *testing.T) {
 	assert.Equal(t, core.ErrStr1, err)
 }
 
-func Test_Validate_Str2Empty(t *testing.T) {
+func Test_Back_Handler_Validate_Str2Empty(t *testing.T) {
 	h := NewHandler()
 	err := h.Validate(core.Request{
 		Int1:  1,

@@ -11,7 +11,11 @@ import (
 	"fizzbuzz/stats"
 )
 
-func Test_RateLimit(t *testing.T) {
+func init() {
+	core.Test()
+}
+
+func Test_Front_RateLimit(t *testing.T) {
 	core.Debug = false // for rate limit
 	handler := NewApp(back.NewHandler(), stats.NewMemory()).(app).e
 	for _ = range int(core.RateLimit()) {
@@ -30,7 +34,7 @@ func Test_RateLimit(t *testing.T) {
 		End()
 }
 
-func Test_Stats_None(t *testing.T) {
+func Test_Front_Stats_None(t *testing.T) {
 	handler := NewApp(back.NewHandler(), stats.NewMemory()).(app).e
 	apitest.New().
 		Handler(handler).
@@ -41,7 +45,7 @@ func Test_Stats_None(t *testing.T) {
 		End()
 }
 
-func Test_Stats_Some(t *testing.T) {
+func Test_Front_Stats_Some(t *testing.T) {
 	core.Debug = true // for unlimited rate
 	handler := NewApp(back.NewHandler(), stats.NewMemory()).(app).e
 	for _ = range 5 {

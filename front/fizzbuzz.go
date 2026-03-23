@@ -31,19 +31,29 @@ func (a app) fizzbuzz(c *echo.Context) error {
 		}
 	}
 	c.Response().WriteHeader(http.StatusOK)
+	c.Response().Write([]byte("["))
+	i := 0
 	for val := range a.h.Process(req) {
 		select {
 		case <-c.Request().Context().Done():
+			c.Response().Write([]byte("]"))
 			return nil
 		default:
 		}
+		if i == 0 {
+			i++ // no need to indefinitely increment
+		} else {
+			c.Response().Write([]byte(","))
+		}
+		c.Response().Write([]byte("\""))
 		c.Response().Write([]byte(val))
+		c.Response().Write([]byte("\""))
+		// flush sends
 		if err := http.NewResponseController(c.Response()).Flush(); err != nil {
-			return c.JSON(http.StatusInternalServerError, core.ResponseError{
-				Code: http.StatusInternalServerError,
-				Message: err.Error(),
-			})
+			core.Logger.Error(err.Error())
+			return err
 		}
 	}
+	c.Response().Write([]byte("]"))
 	return nil
 }
