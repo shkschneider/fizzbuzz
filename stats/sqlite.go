@@ -13,10 +13,7 @@ type Sqlite struct {
 }
 
 func NewSqlite(path string) (*Sqlite, error) {
-	if path == "" {
-		path = "stats.db"
-	}
-	db, err := sql.Open("sqlite3", path)
+	db, err := sql.Open("sqlite", path)
 	if err != nil {
 		return nil, err
 	}

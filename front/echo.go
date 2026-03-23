@@ -11,7 +11,7 @@ import (
 	"fizzbuzz/core"
 )
 
-func newServer() *echo.Echo {
+func newEcho() *echo.Echo {
 	e := echo.New()
 	e.Logger = core.Logger
 	e.Use(middleware.RequestLogger())

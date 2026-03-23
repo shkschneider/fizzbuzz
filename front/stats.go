@@ -1,25 +1,28 @@
 package front
 
 import (
+	"net/http"
+
 	"github.com/labstack/echo/v5"
 
+	"fizzbuzz/core"
 	"fizzbuzz/stats"
 )
 
-type statsMiddleware struct {
-	s stats.Store
-}
-
-func newStatsMiddleware(s stats.Store) statsMiddleware {
-	return statsMiddleware{s: s}
-}
-
-func (m statsMiddleware) middleware() echo.MiddlewareFunc {
+func newStatsMiddleware(s stats.Store) echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(ctx *echo.Context) error {
 			err := next(ctx)
-			m.s.Put(ctx.Request().URL.Path)
+			s.Put(ctx.Request().URL.Path)
 			return err
 		}
 	}
+}
+
+func (a app) stats(c *echo.Context) error {
+	n, uri := a.s.Get()
+	return c.JSON(http.StatusOK, &core.ResponseStats {
+		Count: n,
+		Uri: uri,
+	})
 }
