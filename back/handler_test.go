@@ -1,7 +1,6 @@
 package back
 
 import (
-	"context"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -11,7 +10,7 @@ import (
 
 func TestOK(t *testing.T) {
 	h := NewHandler()
-	r, err := h.Process(context.Background(), core.Request {
+	r, err := h.Process(core.Request {
 		Int1: 3,
 		Int2: 5,
 		Limit: 15,
@@ -24,7 +23,7 @@ func TestOK(t *testing.T) {
 
 func TestLimitZero(t *testing.T) {
 	h := NewHandler()
-	_, err := h.Process(context.Background(), core.Request {
+	_, err := h.Process(core.Request {
 		Int1: 3,
 		Int2: 5,
 		Limit: 0,
@@ -37,7 +36,7 @@ func TestLimitZero(t *testing.T) {
 
 func TestLimitOne(t *testing.T) {
 	h := NewHandler()
-	_, err := h.Process(context.Background(), core.Request {
+	_, err := h.Process(core.Request {
 		Int1: 3,
 		Int2: 5,
 		Limit: 1,
@@ -50,7 +49,7 @@ func TestLimitOne(t *testing.T) {
 
 func TestStr1Empty(t *testing.T) {
 	h := NewHandler()
-	_, err := h.Process(context.Background(), core.Request {
+	_, err := h.Process(core.Request {
 		Int1: 1,
 		Int2: 10,
 		Limit: 10,
@@ -63,7 +62,7 @@ func TestStr1Empty(t *testing.T) {
 
 func TestStr2Empty(t *testing.T) {
 	h := NewHandler()
-	_, err := h.Process(context.Background(), core.Request {
+	_, err := h.Process(core.Request {
 		Int1: 1,
 		Int2: 10,
 		Limit: 10,

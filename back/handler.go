@@ -1,13 +1,11 @@
 package back
 
 import (
-	"context"
-
 	"fizzbuzz/core"
 )
 
 type Handler interface {
-	Process(context.Context, core.Request) (core.Response, error)
+	Process(core.Request) (core.Response, error)
 }
 
 type handler struct {}
@@ -16,7 +14,7 @@ func NewHandler() Handler {
 	return handler {}
 }
 
-func (h handler) Process(ctx context.Context, req core.Request) (core.Response, error) {
+func (h handler) Process(req core.Request) (core.Response, error) {
 	if req.Limit <= 1 {
 		return "", core.ErrLimit
 	}
@@ -29,14 +27,5 @@ func (h handler) Process(ctx context.Context, req core.Request) (core.Response, 
 	if len(req.Str2) <= 0 {
 		return "", core.ErrStr2
 	}
-	ch := make(chan string, 1)
-	go func() {
-		ch <- fizzbuzz(req.Int1, req.Int2, req.Limit, req.Str1, req.Str2)
-	}()
-	select {
-		case r := <-ch:
-			return core.Response(r), nil
-		case <-ctx.Done():
-			return "", core.ErrTimeout
-	}
+	return core.Response(fizzbuzz(req.Int1, req.Int2, req.Limit, req.Str1, req.Str2)), nil
 }

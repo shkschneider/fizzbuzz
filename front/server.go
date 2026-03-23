@@ -37,7 +37,7 @@ func NewServer(h back.Handler) Server {
 		if err := c.Bind(&req); err != nil {
 			return err
 		}
-		if res, err := h.Process(c.Request().Context(), req) ; err != nil {
+		if res, err := h.Process(req) ; err != nil {
 			if errors.Is(err, core.ErrTimeout) {
 				return c.String(http.StatusGatewayTimeout, err.Error())
 			} else {
