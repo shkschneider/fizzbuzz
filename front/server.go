@@ -37,15 +37,14 @@ func NewServer(h back.Handler) Server {
 		if err := c.Bind(&req); err != nil {
 			return err
 		}
-		if res, err := h.Process(req) ; err != nil {
+		if err := h.Validate(req) ; err != nil {
 			if errors.Is(err, core.ErrTimeout) {
 				return c.String(http.StatusGatewayTimeout, err.Error())
 			} else {
 				return c.String(http.StatusBadRequest, err.Error())
 			}
-		} else {
-			return c.String(http.StatusOK, res)
 		}
+		return c.String(http.StatusOK, h.Process(req))
 	})
 	s := newStats()
 	e.Use(s.middleware())

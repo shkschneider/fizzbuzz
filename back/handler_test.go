@@ -10,20 +10,19 @@ import (
 
 func TestOK(t *testing.T) {
 	h := NewHandler()
-	r, err := h.Process(core.Request {
+	err := h.Validate(core.Request {
 		Int1: 3,
 		Int2: 5,
 		Limit: 15,
 		Str1: "fizz",
 		Str2: "buzz",
 	})
-	assert.NotNil(t, r)
 	assert.Nil(t, err)
 }
 
 func TestLimitZero(t *testing.T) {
 	h := NewHandler()
-	_, err := h.Process(core.Request {
+	err := h.Validate(core.Request {
 		Int1: 3,
 		Int2: 5,
 		Limit: 0,
@@ -31,12 +30,12 @@ func TestLimitZero(t *testing.T) {
 		Str2: "buzz",
 	})
 	assert.NotNil(t, err)
-	assert.Equal(t, core.ErrLimit, err)
+	assert.Equal(t, core.ErrLimitLow, err)
 }
 
 func TestLimitOne(t *testing.T) {
 	h := NewHandler()
-	_, err := h.Process(core.Request {
+	err := h.Validate(core.Request {
 		Int1: 3,
 		Int2: 5,
 		Limit: 1,
@@ -44,12 +43,25 @@ func TestLimitOne(t *testing.T) {
 		Str2: "buzz",
 	})
 	assert.NotNil(t, err)
-	assert.Equal(t, core.ErrLimit, err)
+	assert.Equal(t, core.ErrLimitLow, err)
+}
+
+func TestLimitHuge(t *testing.T) {
+	h := NewHandler()
+	err := h.Validate(core.Request {
+		Int1: 3,
+		Int2: 5,
+		Limit: core.LimitMax * 2,
+		Str1: "fizz",
+		Str2: "buzz",
+	})
+	assert.NotNil(t, err)
+	assert.Equal(t, core.ErrLimitHigh, err)
 }
 
 func TestStr1Empty(t *testing.T) {
 	h := NewHandler()
-	_, err := h.Process(core.Request {
+	err := h.Validate(core.Request {
 		Int1: 1,
 		Int2: 10,
 		Limit: 10,
@@ -62,7 +74,7 @@ func TestStr1Empty(t *testing.T) {
 
 func TestStr2Empty(t *testing.T) {
 	h := NewHandler()
-	_, err := h.Process(core.Request {
+	err := h.Validate(core.Request {
 		Int1: 1,
 		Int2: 10,
 		Limit: 10,

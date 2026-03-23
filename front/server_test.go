@@ -24,7 +24,7 @@ func Test_DebugPing(t *testing.T) {
 func Test_RateLimit(t *testing.T) {
 	core.Debug = false // for rate limit
 	handler := NewServer(back.NewHandler()).(server).e
-	for _ = range int(core.Limit()) {
+	for _ = range int(core.RateLimit()) {
 		apitest.New().
 			Handler(handler).
 			Get("/stats").
