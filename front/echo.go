@@ -16,14 +16,14 @@ func newServer() *echo.Echo {
 	e.Logger = core.Logger
 	// e.Use(middleware.RequestID())
 	e.Use(middleware.RequestLogger())
+	e.Use(middleware.BodyLimit(1*1024*1014)) // 1MB
 	if core.Debug {
 		e.Use(middleware.Recover())
 	} else {
 		e.Use(middleware.CORS("http://localhost"))
-		e.Use(middleware.BodyLimit(1*1024*1014)) // 1MB
-		e.Use(middleware.RateLimiter(middleware.NewRateLimiterMemoryStore(10.0))) // /s
 		e.Use(middleware.ContextTimeout(1 * time.Second))
 	}
+	e.Use(middleware.RateLimiter(middleware.NewRateLimiterMemoryStore(core.Limit())))
 	e.HTTPErrorHandler = httpErrorHandler
 	return e
 }

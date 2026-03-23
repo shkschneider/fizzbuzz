@@ -11,7 +11,7 @@ import (
 )
 
 func Test_DebugPing(t *testing.T) {
-	core.Debug = true
+	core.Debug = true // for ping
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).
@@ -21,8 +21,27 @@ func Test_DebugPing(t *testing.T) {
 		End()
 }
 
+func Test_RateLimit(t *testing.T) {
+	core.Debug = false // for rate limit
+	handler := NewServer(back.NewHandler()).(server).e
+	for _ = range int(core.Limit()) {
+		apitest.New().
+			Handler(handler).
+			Get("/stats").
+			Expect(t).
+			Status(http.StatusOK).
+			End()
+	}
+	apitest.New().
+		Handler(handler).
+		Get("/stats").
+		Expect(t).
+		Status(http.StatusTooManyRequests).
+		End()
+}
+
 func Test_ReleasePing(t *testing.T) {
-	core.Debug = false
+	core.Debug = false // ping not available
 	handler := NewServer(back.NewHandler()).(server).e
 	apitest.New().
 		Handler(handler).

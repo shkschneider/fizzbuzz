@@ -22,6 +22,7 @@ type Server interface {
 type server struct {
 	e *echo.Echo
 	h back.Handler
+	s stats
 }
 
 func NewServer(h back.Handler) Server {
@@ -46,9 +47,15 @@ func NewServer(h back.Handler) Server {
 			return c.String(http.StatusOK, res)
 		}
 	})
+	s := newStats()
+	e.Use(s.middleware())
+	e.GET("/stats", func (ctx *echo.Context) error {
+		return ctx.String(http.StatusOK, s.get())
+	})
 	return server {
 		e: e,
 		h: h,
+		s: s,
 	}
 }
 
